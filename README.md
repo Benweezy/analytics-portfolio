@@ -7,7 +7,9 @@ I build reporting tools that let people trace a result back to its source. At Lo
 
 ## Featured demo · Does a discount pay for itself?
 
-A 5% discount with 10% more units sold increases revenue in all three segments. Gross profit rises in just one. The difference comes down to the margin on each additional unit.
+A 5% discount with 10% more units sold adds **$4,938.30 in revenue** but cuts **gross profit by $1,976.70**. Only Partner clears its break-even point. A small pilot there would test whether the assumed growth is realistic.
+
+[Download the interactive pricing lab](https://github.com/Benweezy/analytics-portfolio/raw/refs/heads/main/examples/pricing/pricing-lab.html) and open it in a browser. No installation or data upload is required. Keep the discount at 5% and raise unit growth to 15%. Which segment turns profitable on the offer? Export the scenario to check the numbers in Excel.
 
 | Segment | Volume growth needed to break even | Change in gross profit |
 | --- | ---: | ---: |
