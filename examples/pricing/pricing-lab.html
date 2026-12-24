@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discount lab | Adrian Benoit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#112e34;font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:32px 22px}header,section,.row,label,footer{display:flex;justify-content:space-between;gap:16px;align-items:center}header,footer{font-size:13px;color:#476164}a{color:#086961}h1{font:normal clamp(32px,5vw,54px)/1.1 Georgia;margin:28px 0 10px;letter-spacing:-1px}p{margin:8px 0 18px}section{align-items:stretch;flex-wrap:wrap}article,.panel{padding:22px;background:white;border-radius:15px;border:1px solid #dde2db}article{flex:1;min-width:220px}article:first-child{background:#123a3e;color:white}h2{font-size:16px;margin:0 0 12px}strong{display:block;font-size:clamp(23px,3vw,32px);letter-spacing:-1px}label{font-size:14px}output{font-weight:700}input{width:100%;accent-color:#008577;margin:10px 0 14px}button{background:white;color:#123a3e;border:1px solid #b9cbc8;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover{background:#daf1e9}.panel{margin:16px 0}small,footer{font-size:13px}article:first-child small{color:#b7dcd6}.line{display:grid;grid-template-columns:1fr 2.1fr 1.2fr 1fr;align-items:center;gap:10px;padding:13px 0;border-top:1px solid #edf0ec;font-variant-numeric:tabular-nums}.line>*:nth-last-child(-n+2){text-align:right}.axis{position:relative;height:24px;background:linear-gradient(90deg,transparent 49.8%,#879897 49.8% 50.2%,transparent 50.2%)}i{position:absolute;height:14px;top:5px;border-radius:3px}.pos{color:#00746a}.neg{color:#ab4228}summary{cursor:pointer;font-weight:600}footer{margin-top:22px;flex-wrap:wrap}#note{background:#e3f2eb;padding:14px;border-radius:9px;margin:8px 0}table{width:100%;text-align:left;font-size:14px}th,td{padding:4px} @media(max-width:620px){main{padding:18px 12px}.line{font-size:12px;gap:4px;grid-template-columns:1fr .9fr 1.35fr 1fr}.panel{padding:13px}article{min-width:100%}.row{flex-wrap:wrap}header{font-size:11px}}
+</style>
+<main>
+<header><b>ADRIAN BENOIT &nbsp; / &nbsp; PRICING LAB</b><span>90 synthetic orders · USD</span></header>
+<h1>Does a discount pay for itself?</h1>
+<p>Change the offer and expected unit sales. Compare a broad discount with a pilot in one segment.</p>
+<section>
+<article><label for="discount">Price discount <output id="d"></output></label><input id="discount" type="range" min="0" max="25" value="5" step=".5">
+<label for="lift">Unit growth <output id="g"></output></label><input id="lift" type="range" min="-10" max="60" value="10"><button id="reset">Reset to 5% / 10%</button></article>
+<article><h2>Change in revenue</h2><strong id="sales"></strong><p id="salesPct"></p><small>Across all three segments</small></article>
+<article><h2>Change in gross profit</h2><strong id="profit"></strong><p id="profitPct"></p><small>After incremental unit costs</small></article>
+</section>
+<div class="panel"><div class="row"><h2>Gross profit by segment</h2><button id="csv">Export scenario ↓</button></div>
+<div class="line"><small>Segment</small><small>Loss / gain</small><small>Profit change</small><small>Growth needed</small></div>
+<div id="bars"></div><p id="note" aria-live="polite"></p>
+<small>Growth needed is the increase in unit sales required to preserve gross profit. Each bar starts at zero in the center. The scale adjusts to the largest absolute change.</small></div>
+<details class="panel"><summary>Check the assumptions and source data</summary>
+<p>Each segment contains 30 orders. The model applies the same discount and growth rate to each segment. It holds cost per unit constant and excludes fixed costs. Growth is an assumption, not a demand forecast.</p>
+<table><thead><tr><th>Segment</th><th>Revenue</th><th>Unit costs combined</th></tr></thead><tbody id="inputs"></tbody></table>
+<p>Scenario gross profit = [baseline revenue × (1 − discount) − baseline variable costs] × (1 + growth). If discounted revenue cannot cover variable costs, no amount of additional volume restores the original profit.</p>
+<a href="https://github.com/Benweezy/analytics-portfolio/tree/main/examples/pricing">Reproduce with Python and SQLite</a></details>
+<footer><span>AI-assisted practice demo · Synthetic data</span><a href="https://github.com/Benweezy/analytics-portfolio">View portfolio ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const base=[['Partner',24100,9640],['Retail',47400,28440],['Employer',38240,31070]];
+const money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const delta=x=>(x>0?'+':'')+money(x);
+const color=x=>x<0?'neg':x>0?'pos':'';
+el('inputs').innerHTML=base.map(([s,r,c])=>'<tr><td>'+s+'</td><td>'+money(r)+'</td><td>'+money(c)+'</td></tr>').join('');
+let rows;
+function render(){
+ const d=+el('discount').value,g=+el('lift').value;
+ el('d').value=d+'%';el('g').value=g+'%';
+ rows=base.map(([s,r,c])=>{
+  const margin=r*(100-d)-100*c;
+  return [s,d,g,r,c,(r*(100-d)*(100+g)-r*10000)/10000,
+   (margin*(100+g)-(r-c)*10000)/10000,margin>0?100*r*d/margin:null];
+ });
+ const max=Math.max(1,...rows.map(x=>Math.abs(x[6])));
+ for(const [id,k,b] of [['sales',5,3],['profit',6,4]]){
+  const total=rows.reduce((a,x)=>a+Math.round(x[k]*100),0)/100;
+  const original=rows.reduce((a,x)=>a+(b===3?x[3]:x[3]-x[4]),0);
+  el(id).textContent=delta(total);el(id).className=color(total);
+  el(id+'Pct').textContent=(100*total/original).toFixed(1)+'% vs. '+money(original);
+ }
+ el('bars').innerHTML=rows.map(x=>{
+  const n=x[6],w=49*Math.abs(n)/max;
+  return '<div class="line"><b>'+x[0]+'</b><div class="axis"><i style="left:'+(n<0?50-w:50)+'%;width:'+w+'%;background:'+(n<0?'#c65b38':'#008577')+'"></i></div><b class="'+color(n)+'">'+delta(n)+'</b><span>'+(x[7]===null?'Unreachable':x[7].toFixed(1)+'%')+'</span></div>';
+ }).join('');
+ const winners=rows.filter(x=>x[6]>0).sort((a,b)=>b[6]-a[6]);
+ el('note').textContent=d===0?'No discount is applied. Changes come from volume alone.':winners.length?
+ 'Test '+winners[0][0]+' first. It has the largest modeled gain at '+delta(winners[0][6])+'. '+winners.length+' of 3 segments improve gross profit. Compare against a full-price control group.':
+ 'Keep current prices. No segment improves gross profit at this level of demand.';
+}
+for(const id of ['discount','lift'])el(id).oninput=render;
+el('reset').onclick=()=>{el('discount').value=5;el('lift').value=10;render()};
+el('csv').onclick=()=>{
+ const head='segment,discount_pct,growth_pct,baseline_revenue,baseline_variable_cost,change_revenue,change_gross_profit,break_even_growth_pct';
+ const data=rows.map(r=>r.map((n,i)=>i<5?n:n===null?'unreachable':n.toFixed(i===7?4:2)).join(','));
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([[head,...data].join('\r\n')],{type:'text/csv'}));
+ link.download='pricing-scenario.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script></html>
