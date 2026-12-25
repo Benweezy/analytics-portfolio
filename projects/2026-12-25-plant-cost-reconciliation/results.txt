@@ -1,0 +1,23 @@
+$ python run.py starter.sql
+plant | tickets | tons | known_cents
+North | 3 | 23 | 30600
+South | 5 | 26 | 35400
+
+$ python run.py duplicates.sql
+ticket | occurrences
+103 | 2
+
+$ python run.py missing.sql
+ticket | plant | material | tons
+104 | North | C | 6
+
+$ python run.py solution.sql
+plant | tickets | tons | unpriced_tons | known_cents
+North | 4 | 29 | 6 | 30600
+South | 4 | 19 | 0 | 27000
+
+$ python run.py solution.sql --c-cents 1500
+plant | tickets | tons | unpriced_tons | known_cents
+North | 4 | 29 | 0 | 39600
+South | 4 | 19 | 0 | 27000
+

@@ -5,6 +5,16 @@ I build reporting tools that let people trace a result back to its source. At Lo
 
 [LinkedIn](https://www.linkedin.com/in/adrian-benoit-467b28189/) · [Tableau Public](https://public.tableau.com/app/profile/adrian.benoit/vizzes)
 
+## Independent projects
+
+Each case study documents the question, my contribution, a reproducible result and one limitation. Projects are organized by the business problem they address.
+
+### [Plant cost reconciliation · SQL and Python](projects/2026-12-25-plant-cost-reconciliation/)
+
+Two reports each counted eight tickets. One included a duplicate and lost a different load. I traced **$84 in duplicate charges** and **six unpriced tons** to their source records in a guided exercise with synthetic data. My recommendation was to release South’s corrected report and hold North’s until its missing price could be verified.
+
+[Case study](projects/2026-12-25-plant-cost-reconciliation/README.md) · [SQL](projects/2026-12-25-plant-cost-reconciliation/solution.sql) · [Results](projects/2026-12-25-plant-cost-reconciliation/results.txt)
+
 ## Featured demo · Does a discount pay for itself?
 
 A 5% discount with 10% more units sold adds **$4,938.30 in revenue** but cuts **gross profit by $1,976.70**. Only Partner clears its break-even point. A small pilot there would test whether the assumed growth is realistic.
@@ -20,7 +30,3 @@ A 5% discount with 10% more units sold adds **$4,938.30 in revenue** but cuts **
 [Explore the analysis](examples/pricing/README.md) · [SQL](examples/pricing/analysis.sql) · [Python](examples/pricing/model.py)
 
 This AI-generated practice example uses synthetic transactions. It illustrates the project format and is separate from my completed work.
-
-## Independent projects
-
-Each case study documents the question, my contribution, a reproducible result and one limitation. Projects are organized by the business problem they address.
