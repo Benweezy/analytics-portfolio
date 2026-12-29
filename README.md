@@ -9,6 +9,10 @@ I build reporting tools that let people trace a result back to its source. At Lo
 
 Each case study documents the question, my contribution, a reproducible result and one limitation. Projects are organized by the business problem they address.
 
+### [Evaluating pitcher improvement · R and statistical power](projects/2026-12-29-strike-rate-power/)
+
+I used simulation and exact binomial tests to plan a pitching evaluation. **160 pitches give 82.9% power** to detect a rise from 60% to 70% under the model. [Power curve](projects/2026-12-29-strike-rate-power/power.svg) · [R source](projects/2026-12-29-strike-rate-power/analysis.R)
+
 ### [Plant cost reconciliation · SQL and Python](projects/2026-12-25-plant-cost-reconciliation/)
 
 Two reports each counted eight tickets. One included a duplicate and lost a different load. I traced **$84 in duplicate charges** and **six unpriced tons** to their source records in a guided exercise with synthetic data. My recommendation was to release South’s corrected report and hold North’s until its missing price could be verified.
